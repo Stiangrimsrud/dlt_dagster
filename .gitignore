@@ -1,0 +1,6 @@
+*.duckdb
+*.duckdb.wal
+.dlt/secrets.toml
+.tmp_dagster_home*/
+__pycache__/
+.venv/
