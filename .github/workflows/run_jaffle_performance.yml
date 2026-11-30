@@ -1,0 +1,19 @@
+name: Run jaffle naive vs. optimized benchmark from jaffle_performance.py
+'on':
+  workflow_dispatch: null
+env: {}
+jobs:
+  run_pipeline:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out
+      uses: actions/checkout@v4
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: 3.12.x
+        cache: pip
+        cache-dependency-path: requirements_github_action.txt
+    - run: pip install -r requirements_github_action.txt
+    - name: Run pipeline script
+      run: python jaffle_performance.py
